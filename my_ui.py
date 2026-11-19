@@ -66,8 +66,8 @@ API_URL = "http://127.0.0.1:8000/my-chatbot"
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-if "user_id" not in st.session_state:
-    st.session_state.user_id = "user_123"
+if "thread_id" not in st.session_state:
+    st.session_state.thread_id = "user_123"
 
 
 # ---------------- SIDEBAR ----------------
@@ -85,13 +85,13 @@ with st.sidebar:
 
     st.divider()
 
-    # USER ID INPUT
+    # THREAD ID INPUT
     st.markdown("### 👤 User Information")
 
-    st.session_state.user_id = st.text_input(
-        "Enter User ID",
-        value=st.session_state.user_id,
-        placeholder="Enter your user ID"
+    st.session_state.thread_id = st.text_input(
+        "Enter Thread ID",
+        value=st.session_state.thread_id,
+        placeholder="Enter your thread ID"
     )
 
     st.divider()
@@ -170,14 +170,14 @@ for message in st.session_state.messages:
 # ---------------- CHAT INPUT ----------------
 user_input = st.chat_input(
     "Message your AI assistant...",
-    disabled=not st.session_state.user_id.strip()
+    disabled=not st.session_state.thread_id.strip()
 )
 
 
 # ---------------- HANDLE USER MESSAGE ----------------
 if user_input:
 
-    user_id = st.session_state.user_id.strip()
+    thread_id = st.session_state.thread_id.strip()
 
     # SAVE USER MESSAGE
     st.session_state.messages.append({
@@ -200,7 +200,7 @@ if user_input:
                     API_URL,
                     json={
                         "message": user_input,
-                        "user_id": user_id
+                        "thread_id": thread_id
                     },
                     timeout=120
                 )

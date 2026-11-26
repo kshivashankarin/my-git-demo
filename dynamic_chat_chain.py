@@ -104,6 +104,14 @@ query_response = query_chain.invoke({
     "user_question" : user_question
 })
 
+
+result = execute_query(query_response)
+
+response_response = response_chain.invoke({
+    "results" : result,
+    "user_question" : user_question
+})
+
 query_response
 
 result = execute_query(query_response)
@@ -115,4 +123,113 @@ response_response = response_chain.invoke({
 
 print(f"User Query : {user_question}")
 print(f"AI Response  : {response_response}")
+
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
+
+user_question = "give me number of departments."
+
+query_response = query_chain.invoke({
+    "departments" : departments,
+    "students" : students,
+    "user_question" : user_question
+})
+
+query_response
+
+result = execute_query(query_response)
 
